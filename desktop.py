@@ -126,7 +126,7 @@ def main():
     try:
         server.start()
         import webview
-        from desktop_widget import DesktopControls
+        from src.desktop.widget import DesktopControls
         controls = DesktopControls(server, data, testing=args.smoke_test)
         window = webview.create_window('映身 · Avatar Studio', server.url + '/?desktop=1', width=1440,
                                        height=960, min_size=(1000, 700), background_color='#020617', minimized=args.smoke_test, hidden=args.background,
@@ -149,7 +149,7 @@ def main():
                 except Exception:
                     logging.warning('Native frame styling unavailable', exc_info=True)
             if sys.platform == 'win32':
-                from desktop_tray import DesktopTray
+                from src.desktop.tray import DesktopTray
                 controls._tray = DesktopTray(controls, ROOT / 'desktop-assets/app.ico')
                 try:
                     controls._tray.start()

@@ -24,7 +24,7 @@ npm.cmd run build
 
 安装往返测试：`powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-installer.ps1`，在 test-results 下安装、检查文件、执行桌面烟雾测试再卸载，不改动个人模型和参数。
 
-双击 **启动桌面版.cmd**，或直接运行 **release-passthrough/AvatarStudio/AvatarStudio.exe**。
+双击 **启动桌面版.cmd**，或直接运行 **release/AvatarStudio/AvatarStudio.exe**。
 
 - 独立 Windows 窗口，不需要手动启动终端或浏览器。
 - 绿色目录版：复制时请保留整个 `AvatarStudio` 文件夹及其中的 `_internal`，不能只复制 EXE。
@@ -77,7 +77,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build-desktop.ps1
 桌面窗口/模型及原生推理测试（不访问摄像头）：
 
 ```powershell
-release-passthrough/AvatarStudio/AvatarStudio.exe --smoke-test --data-dir test-results/desktop-packaged --port 8095
+release/AvatarStudio/AvatarStudio.exe --smoke-test --data-dir test-results/desktop-packaged --port 8095
 ```
 
 结果写入指定目录的 `desktop-smoke.json`，日志为 `desktop.log`。
@@ -177,7 +177,7 @@ A/B/C 来自 VRoid 官方示例，下载镜像为 https://github.com/madjin/vrm-
 
 ## 本机动漫与游戏角色
 
-个人模型存放在 `%LOCALAPPDATA%/AvatarStudio/library`，不打包进通用发行版；`catalog.json` 登记 id/name/file/notice，主窗口角色库会自动读取。当前本机添加初音未来 V4X（没有面部表情绑定，只支持头身/手臂跟随）与哥伦比娅转换版（带闭眼绑定）。来源与用途说明保存在该目录 SOURCES.txt。当前桌面启动入口使用 release-anime。
+个人模型存放在 `%LOCALAPPDATA%/AvatarStudio/library`，不打包进通用发行版；`catalog.json` 登记 id/name/file/notice，主窗口角色库会自动读取。当前本机添加初音未来 V4X（没有面部表情绑定，只支持头身/手臂跟随）与哥伦比娅转换版（带闭眼绑定）。来源与用途说明保存在该目录 SOURCES.txt。桌面启动入口统一使用 `release/AvatarStudio/AvatarStudio.exe`。
 
 长发物理：保留模型自带 Spring Bone；对完全没有物理配置且头部下有长单链骨骼的模型补充弹簧，保持发根固定。当前初音双马尾补充 14 个动态关节。3D 俯仰映射已修正抬头/低头方向。
 
@@ -196,3 +196,17 @@ A/B/C 来自 VRoid 官方示例，下载镜像为 https://github.com/madjin/vrm-
 手臂与手腕协调：手部检测按图像手腕位置匹配 Pose 的左右腕（含交叉手），无有效身体腕点时按未镜像输入纠正手部标签。前臂分担翻掌旋转，手腕处理剩余朝向；异常跳变在世界空间判断，避免把前臂运动误判成翻掌跳动。当前腿部仍保持站姿，未接入腿部动捕。
 
 关节约束更新：前臂轴向旋转限制 ±85°，手腕额外轴向旋转 ±35°；手腕屈伸与侧弯分开约束（分别约 70° / 25°）。修复掌面跨界时角度累计成多圈、回正后不复位的问题。以上为软件动画约束，并非个人关节活动范围测量。
+
+## 项目目录
+
+- `frontend/`：网页、角色渲染与静态资源。
+- `src/`：服务、摄像头、追踪和动作求解；`src/desktop/` 为挂件、托盘与原生菜单。
+- `desktop.py` / `studio.py`：桌面版与浏览器版入口。
+- `assets/`：下载的追踪权重和示例模型；`desktop-assets/`：应用图标和版本资源。
+- `scripts/`：发行文档生成与安装往返验证；`installer/`：安装器源文件。
+- `docs/`：桌面使用说明与历史界面设计资料。
+- `tests/`：自动化测试、浏览器检查与人工调试工具。
+- `build/`、`dist/`、`release/`、`installers/`、`test-results/`：可重新生成的构建和验证产物，不提交 Git。
+- `data/` 与 `%LOCALAPPDATA%/AvatarStudio`：本机用户数据，清理构建产物时保留。
+
+依赖由 `uv.lock` 和 `package-lock.json` 锁定。所有发行脚本与启动器统一使用 `release/`，不再按界面迭代创建多个发行目录。

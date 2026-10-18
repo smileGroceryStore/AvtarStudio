@@ -1,6 +1,6 @@
 """Windows notification-area controls, using the existing WinForms runtime."""
 import logging
-from desktop_menu_theme import apply_menu_theme
+from src.desktop.menu_theme import apply_menu_theme
 
 
 class DesktopTray:

@@ -44,7 +44,7 @@ class DesktopControls:
                 for control in native.Controls:
                     if hasattr(control, 'DefaultBackgroundColor'):
                         control.DefaultBackgroundColor = Color.Transparent
-                from desktop_hit_test import install_pixel_input
+                from src.desktop.hit_test import install_pixel_input
                 if self._pixel_input is None:
                     self._pixel_input = install_pixel_input(native)
             native.Invoke(Action(configure))

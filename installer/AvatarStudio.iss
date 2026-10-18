@@ -1,5 +1,5 @@
 ﻿#ifndef ReleaseDir
-  #define ReleaseDir "..\release-passthrough\AvatarStudio"
+  #define ReleaseDir "..\release\AvatarStudio"
 #endif
 #define AppVersion "0.8.0"
 

@@ -4,10 +4,10 @@ from importlib.metadata import distributions
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-DEST = ROOT / 'release-passthrough/AvatarStudio'
+DEST = ROOT / 'release/AvatarStudio'
 
 def main():
-    shutil.copy2(ROOT / 'DESKTOP-README.txt', DEST / '使用说明.txt')
+    shutil.copy2(ROOT / 'docs/desktop-guide.txt', DEST / '使用说明.txt')
     lines = ['Avatar Studio 0.8 Blink And Arms — Third-party notices',
              'Upstream tracking: https://github.com/DarkStar1997/vtubing (MIT)',
              'See _internal/UPSTREAM-LICENSE.',

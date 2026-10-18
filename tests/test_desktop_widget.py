@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from desktop_widget import DesktopControls
+from src.desktop.widget import DesktopControls
 
 
 class FakeWindow:
