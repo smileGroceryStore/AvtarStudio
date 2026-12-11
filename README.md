@@ -84,6 +84,14 @@ release/AvatarStudio/AvatarStudio.exe --smoke-test --data-dir test-results/deskt
 
 ## 浏览器开发版启动
 
+### Web 版入口
+
+双击 **启动Web版.cmd**，或运行 `npm.cmd run web`。入口会构建最新页面、启动或复用本机服务，并打开 `http://127.0.0.1:8080`。支持现有角色库、VRM 导入、2D / 3D、动捕、参数保存与透明 OBS 输出，新增全屏预览、可选取的输出地址和浏览器使用说明。
+
+Web 版使用浏览器界面与本机 Python 追踪服务，需在使用摄像头的电脑上启动，不是纯静态网站。关闭页面不会停止捕捉，请先点击停止；关闭服务使用 **关闭映身.cmd**。桌面挂件和系统托盘请使用桌面版。
+
+前端开发：先运行 `.venv/Scripts/python.exe studio.py`，另一个终端运行 `npm.cmd run dev`，访问 Vite 显示的地址。API、摄像头预览与 WebSocket 自动代理到本机 8080；正式使用执行 `npm.cmd run web`。
+
 双击 **启动映身.cmd**，打开 http://127.0.0.1:8080 。点击 **开始捕捉** 后才会访问摄像头。关闭服务可双击 **关闭映身.cmd**；只关网页不会停止后台捕捉，请先点停止或关闭服务。
 
 本目录已安装依赖并下载示例模型。第一次在新电脑上运行需要 Python 环境管理工具 uv、Node.js / npm 和网络；之后模型推理与网页资源均在本机，可离线使用。

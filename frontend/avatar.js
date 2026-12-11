@@ -10,7 +10,7 @@ import { relaxedArmDirections } from './rest-pose.js';
 import { clothingClearance } from './clothing-clearance.js';
 import {encodeAlphaMask} from './hit-mask.js';
 
-export function initAvatar({output, widget=false, onLoad, onError}) {
+export function initAvatar({output, widget=false, onLoad, onError, onProgress}) {
 let studioState = {settings:{},rig:{}};
 let loadGeneration = 0;
 let previousExpressions = {};
@@ -105,7 +105,11 @@ async function loadVRM(url) {
   const loader = new GLTFLoader();
   loader.register(parser => new VRMLoaderPlugin(parser));
   try {
-    const gltf = await loader.loadAsync(url);
+    const gltf = await loader.loadAsync(url, event => {
+      if (onProgress && generation === loadGeneration && event.lengthComputable && event.total > 0) {
+        onProgress(Math.min(1, event.loaded / event.total));
+      }
+    });
     const next = gltf.userData.vrm;
     if (!next) throw new Error('文件不是受支持的 VRM 模型');
     if (generation !== loadGeneration) { VRMUtils.deepDispose(next.scene); return; }

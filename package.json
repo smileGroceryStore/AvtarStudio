@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "web": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File start.ps1 -Rebuild",
     "build": "vite build",
     "test": "node --test tests/rig.test.js tests/retarget.test.js tests/arms2d.test.js tests/hair-physics.test.js tests/idle-poses.test.js tests/wrist-retarget.test.js tests/clothing-clearance.test.js tests/hit-mask.test.js"
   },

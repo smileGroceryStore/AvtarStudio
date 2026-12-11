@@ -1,6 +1,14 @@
-﻿param([switch]$NoBrowser)
+﻿param([switch]$NoBrowser, [switch]$Rebuild)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
+if ($Rebuild) {
+    if (-not (Test-Path -LiteralPath 'node_modules/vite')) {
+        & npm.cmd ci
+        if ($LASTEXITCODE -ne 0) { throw 'JavaScript dependency installation failed.' }
+    }
+    & npm.cmd run build
+    if ($LASTEXITCODE -ne 0) { throw 'Frontend build failed.' }
+}
 $studioUrl = 'http://127.0.0.1:8080'
 try {
     $existing = Invoke-RestMethod -Uri "$studioUrl/api/state" -TimeoutSec 2

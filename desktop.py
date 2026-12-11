@@ -129,7 +129,7 @@ def main():
         from src.desktop.widget import DesktopControls
         controls = DesktopControls(server, data, testing=args.smoke_test)
         window = webview.create_window('映身 · Avatar Studio', server.url + '/?desktop=1', width=1440,
-                                       height=960, min_size=(1000, 700), background_color='#020617', minimized=args.smoke_test, hidden=args.background,
+                                       height=960, min_size=(1000, 700), background_color='#14171c', minimized=args.smoke_test, hidden=args.background,
                                        js_api=controls)
         controls._main = window
         window.events.minimized += controls._on_main_minimized
